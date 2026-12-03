@@ -33,6 +33,25 @@ export async function getIdentity() {
   };
 }
 
+/** Somente origens conhecidas do ecossistema Kevin podem ser contatadas pelo servidor. */
+export function assertAllowedKevinOrigin(url: string): string {
+  let origin: string;
+  try { origin = new URL(url).origin; } catch { throw new Error("URL inválida."); }
+  const allowed = new Set(
+    [
+      process.env.KEVIN_APP_ORIGIN,
+      process.env.KEVIN_CENTRAL_ORIGIN,
+      "https://community-favor-connect.lovable.app",
+      "https://little-idea-land.lovable.app",
+      "https://id-preview--bece3d98-cab0-42cd-b969-63e22301c3d3.lovable.app",
+    ]
+      .filter((v): v is string => !!v)
+      .map((v) => { try { return new URL(v).origin; } catch { return ""; } }),
+  );
+  if (!allowed.has(origin)) throw new Error("Origem não autorizada para o Sistema Kevin.");
+  return origin;
+}
+
 export async function setBaseUrl(baseUrl: string) {
   const identity = await getIdentity();
   if (identity.base_url === baseUrl) return identity;
@@ -364,8 +383,9 @@ export async function conectarComCodigoFor(
   baseUrl: string,
 ) {
   await assertAdmin(context);
+  assertAllowedKevinOrigin(baseUrl);
+  const alvo = assertAllowedKevinOrigin(remoteBaseUrl);
   const identity = await setBaseUrl(baseUrl);
-  const alvo = remoteBaseUrl.replace(/\/+$/, "");
 
   let manifestoRemoto: ManifestoRemoto;
   try {
@@ -828,8 +848,9 @@ export async function carregarPainelFor(context: AuthContext) {
 
 /* -------------------------------- autoteste -------------------------------- */
 
-export async function autotesteFor(context: AuthContext, baseUrl: string) {
+export async function autotesteFor(context: AuthContext, requestedBaseUrl: string) {
   await assertAdmin(context);
+  const baseUrl = assertAllowedKevinOrigin(requestedBaseUrl);
   const etapas: { etapa: string; ok: boolean; detalhe: string }[] = [];
   const push = (etapa: string, ok: boolean, detalhe: string) => etapas.push({ etapa, ok, detalhe });
   let conexaoId: string | null = null;
