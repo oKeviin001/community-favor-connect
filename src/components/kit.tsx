@@ -18,11 +18,11 @@ export function PageHeader({
   right?: ReactNode;
 }) {
   return (
-    <header className="px-6 pt-10 pb-4 flex items-start gap-3">
+    <header className="px-6 pt-10 pb-4 flex items-start gap-3 motion-fade-in">
       {backTo && (
         <Link
           to={backTo}
-          className="size-10 rounded-full bg-card border border-border shadow-soft flex items-center justify-center shrink-0 mt-0.5"
+          className="motion-interactive size-11 rounded-full bg-card border border-border shadow-soft flex items-center justify-center shrink-0 hover:bg-secondary"
           aria-label="Voltar"
         >
           <ChevronLeft size={18} />
@@ -93,7 +93,7 @@ export function EmptyState({
 }
 
 export function SkeletonCard({ className = "h-24" }: { className?: string }) {
-  return <div className={`card-flat animate-pulse bg-secondary ${className}`} />;
+  return <div aria-hidden className={`card-flat skeleton ${className}`} />;
 }
 
 /** Indicador de passos "1 — 2 — 3 — 4" usado nos formulários longos. */

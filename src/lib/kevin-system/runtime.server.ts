@@ -827,7 +827,7 @@ export async function pollCentralKevinV2Commands() {
         }
         const orderId = raw.payload.target_id;
         const reason = raw.payload.reason.trim().slice(0, 1000);
-        const { data, error } = await v2Db.rpc("kevin_v2_admin_cancel_order", {
+        const { data, error } = await (v2Db.rpc as unknown as (fn: string, args: Record<string, unknown>) => Promise<{ data: unknown; error: unknown }>)("kevin_v2_admin_cancel_order", {
           p_order_id: orderId, p_reason: reason,
         });
         if (error) throw error;

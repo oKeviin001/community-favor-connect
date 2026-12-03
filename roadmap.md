@@ -29,6 +29,6 @@
 - [ ] Verificação de código e fluxos principais no preview
 
 ## Depois, sem misturar com esta entrega
-- [ ] Renovação visual global aprovada
+- [x] Renovação visual global (tokens, foco, estados, navegação)
 - [ ] Distância e mapas
 - [ ] Verificação dos prints por IA

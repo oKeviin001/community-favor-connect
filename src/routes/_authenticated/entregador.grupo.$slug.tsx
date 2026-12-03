@@ -49,7 +49,7 @@ function GrupoFeed() {
       <div className="px-6 space-y-3 pb-6">
         {rows.length === 0 && <div className="surface p-8 text-center text-sm text-muted-foreground">Nenhum pedido aberto neste grupo agora.</div>}
         {rows.map((o) => (
-          <Link key={o.id} to="/entregador/pedido/$id" params={{ id: o.id }} className="surface block p-4 motion-interactive">
+          <Link key={o.id} to="/entregador/pedido/$id" params={{ id: o.id }} className="surface surface-interactive block p-4">
             <p className="text-sm font-semibold truncate">{o.loja || o.descricao}</p>
             <p className="text-[12px] text-muted-foreground line-clamp-2">{o.descricao}</p>
             <div className="flex justify-between mt-2 text-[12px]">
