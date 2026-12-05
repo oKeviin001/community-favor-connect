@@ -65,7 +65,7 @@ export function AppShell({ children, hideNav }: Props) {
     { to: "/home", label: "Início", icon: Home },
     { to: "/novo-pedido", label: "Pedir", icon: Plus },
     { to: "/pedidos", label: "Meus pedidos", icon: ClipboardList },
-    { to: "/entregador", label: "Entregar", icon: Bike },
+    { to: "/entregador", label: "Colaborar", icon: Bike },
     ...(isAdmin ? [{ to: "/admin", label: "Admin", icon: Shield }] : []),
     { to: "/perfil", label: "Perfil", icon: User },
   ] as const;

@@ -16,7 +16,7 @@ export const NOTIFICATION_TYPES: { id: NotificationType; label: string; descript
   { id: "mensagem", label: "Mensagens", description: "Novas mensagens relacionadas aos seus pedidos." },
   { id: "entrega", label: "Entregas", description: "Aceite, andamento e conclusão de entregas." },
   { id: "avaliacao", label: "Avaliações", description: "Novas avaliações e pedidos para avaliar." },
-  { id: "candidatura", label: "Candidatura", description: "Atualizações sobre sua candidatura de entregador." },
+  { id: "candidatura", label: "Candidatura", description: "Atualizações sobre sua candidatura de colaborador." },
   { id: "pagamento", label: "Pagamentos", description: "Depósitos, liberações, reembolsos e alterações financeiras." },
   { id: "disputa", label: "Disputas", description: "Abertura, análise e decisão de uma disputa." },
   { id: "seguranca", label: "Segurança", description: "Eventos importantes de segurança e acesso da conta." },

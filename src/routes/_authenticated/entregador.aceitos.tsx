@@ -60,7 +60,7 @@ function Aceitos() {
       <header className="px-6 pt-10 pb-4">
         <p className="text-accent font-medium text-sm tracking-wide uppercase">Em andamento</p>
         <h1 className="text-2xl font-semibold">Pedidos aceitos</h1>
-        <p className="text-sm text-muted-foreground mt-1">Entregas sob sua responsabilidade</p>
+        <p className="text-sm text-muted-foreground mt-1">Serviços sob sua responsabilidade</p>
       </header>
 
       <div className="px-6 space-y-3">

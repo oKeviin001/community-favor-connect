@@ -28,9 +28,9 @@ export const Route = createFileRoute("/_authenticated/perfil")({
   head: () => ({
     meta: [
       { title: "Minha conta — Pede pro Kevin" },
-      { name: "description", content: "Central da sua conta: pedidos, entregas, avaliações e configurações." },
+      { name: "description", content: "Central da sua conta: pedidos, serviços, avaliações e configurações." },
       { property: "og:title", content: "Minha conta — Pede pro Kevin" },
-      { property: "og:description", content: "Central da sua conta: pedidos, entregas, avaliações e configurações." },
+      { property: "og:description", content: "Central da sua conta: pedidos, serviços, avaliações e configurações." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -78,7 +78,7 @@ function Perfil() {
       const { data: u } = await supabase.auth.getUser();
       if (!u.user) return;
       const uid = u.user.id;
-      const [{ data }, { data: app }, pedidos, entregas, avaliacoes, msgs] = await Promise.all([
+      const [{ data }, { data: app }, pedidos, serviços, avaliacoes, msgs] = await Promise.all([
         supabase.from("profiles").select("*").eq("id", uid).maybeSingle(),
         supabase
           .from("courier_applications")
@@ -143,9 +143,9 @@ function Perfil() {
     if (p?.suspenso || p?.bloqueado)
       return { label: "Conta suspensa", dot: "bg-destructive", cls: "bg-destructive/10 text-destructive border-destructive/20" };
     if (cand?.status === "aprovado")
-      return { label: "Entregador aprovado", dot: "bg-primary", cls: "bg-primary/10 text-primary border-primary/20" };
+      return { label: "Colaborador aprovado", dot: "bg-primary", cls: "bg-primary/10 text-primary border-primary/20" };
     if (cand && cand.status !== "reprovado")
-      return { label: "Entregador em análise", dot: "bg-warning", cls: "bg-warning/15 text-warning-foreground border-warning/30" };
+      return { label: "Colaborador em análise", dot: "bg-warning", cls: "bg-warning/15 text-warning-foreground border-warning/30" };
     return { label: "Cliente ativo", dot: "bg-success", cls: "bg-success/10 text-success border-success/20" };
   })();
 
@@ -180,7 +180,7 @@ function Perfil() {
           </div>
           <div className="grid grid-cols-2 gap-3 mt-4 pt-4 border-t border-border">
             <MiniStat label="Pedidos realizados" value={stats.pedidos} />
-            <MiniStat label="Entregas concluídas" value={p?.total_entregas ?? stats.entregas} />
+            <MiniStat label="Serviços concluídos" value={p?.total_entregas ?? stats.entregas} />
           </div>
         </section>
 
@@ -189,19 +189,19 @@ function Perfil() {
           <h2 className="label-kicker mb-2">Resumo da conta</h2>
           <div className="grid grid-cols-2 gap-3">
             <StatCard icon={<Package size={16} />} label="Pedidos" value={stats.pedidos} />
-            <StatCard icon={<Bike size={16} />} label="Entregas" value={p?.total_entregas ?? stats.entregas} />
+            <StatCard icon={<Bike size={16} />} label="Serviços" value={p?.total_entregas ?? stats.entregas} />
             <StatCard icon={<Star size={16} />} label="Avaliações" value={stats.avaliacoes} />
             <StatCard icon={<MessageCircle size={16} />} label="Conversas" value={stats.conversas} />
           </div>
         </section>
 
-        {/* 3. Área do entregador */}
+        {/* 3. Área do colaborador */}
         <section>
-          <h2 className="label-kicker mb-2">Área do entregador</h2>
+          <h2 className="label-kicker mb-2">Área do colaborador</h2>
           <div className="surface p-5">
             {!cand && (
               <>
-                <p className="font-semibold text-sm">Quer fazer entregas?</p>
+                <p className="font-semibold text-sm">Quer ser colaborador?</p>
                 <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
                   Ganhe dinheiro realizando favores e entregas na sua região.
                 </p>
@@ -216,7 +216,7 @@ function Perfil() {
             {cand && cand.status === "aprovado" && (
               <>
                 <p className="font-semibold text-sm flex items-center gap-2">
-                  <ShieldCheck size={16} className="text-primary" /> Entregador aprovado
+                  <ShieldCheck size={16} className="text-primary" /> Colaborador aprovado
                 </p>
                 <div className="mt-3 space-y-1.5 text-sm">
                   <Row label="Transporte" value={cand.transporte ?? "—"} />
@@ -227,7 +227,7 @@ function Perfil() {
                   to="/entregador"
                   className="btn-base btn-primary-solid w-full h-12 rounded-2xl mt-4 flex items-center justify-center gap-2 text-sm font-semibold"
                 >
-                  Abrir painel do entregador
+                  Abrir painel do colaborador
                 </Link>
               </>
             )}
@@ -305,11 +305,11 @@ function Perfil() {
               <p className="text-xs font-semibold">Seu acesso na plataforma</p>
               <p className="text-sm mt-1">
                 {p?.tipo === "entregador" || p?.tipo === "ambos"
-                  ? "Você também possui acesso de entregador."
+                  ? "Você também possui acesso de colaborador."
                   : "Sua conta está como cliente."}
               </p>
               <p className="text-[11px] text-muted-foreground mt-1 leading-relaxed">
-                A função de entregador não é escolhida nesta tela. Ela depende da candidatura e da aprovação administrativa.
+                A função de colaborador não é escolhida nesta tela. Ela depende da candidatura e da aprovação administrativa.
               </p>
             </div>
 
@@ -383,7 +383,7 @@ function Perfil() {
             <div className="grid grid-cols-2 gap-2 mt-4">
               <AdminTile to="/admin" label="Usuários" />
               <AdminTile to="/admin" label="Pedidos" />
-              <AdminTile to="/dev" label="Entregadores" />
+              <AdminTile to="/dev" label="Colaboradores" />
               <AdminTile to="/dev" label="Candidaturas" />
               <AdminTile to="/dev" label="Estatísticas" />
               <AdminTile to="/dev" label="Pedido fake" />

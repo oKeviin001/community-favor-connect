@@ -159,7 +159,7 @@ function PedidoDetail() {
   async function confirmarEntrega() {
     try {
       await confirmar({ data: { orderId: id } });
-      toast.success("Entrega confirmada!");
+      toast.success("Serviço confirmado!");
       navigate({ to: "/pedidos/$id/avaliar", params: { id } });
     } catch (e) {
       toast.error(e instanceof Error ? e.message : "Não foi possível confirmar");
@@ -184,7 +184,7 @@ function PedidoDetail() {
             <div>
               <h2 className="text-base font-semibold">{STATUS_LABEL[order.status]}</h2>
               <p className="text-sm text-muted-foreground">
-                {order.entregador_id ? `Com ${entregador?.nome ?? "entregador"}` : "Aguardando entregador"}
+                {order.entregador_id ? `Com ${entregador?.nome ?? "colaborador"}` : "Aguardando colaborador"}
               </p>
             </div>
             <span className="bg-accent/10 text-accent px-3 py-1 rounded-full text-xs font-medium">
@@ -223,7 +223,7 @@ function PedidoDetail() {
       {participa && order.entregador_id && outro && (
         <section className="px-6 pt-6">
           <h3 className="text-xs uppercase tracking-wider text-muted-foreground font-medium mb-2">
-            {isCliente ? "Entregador" : "Cliente"}
+            {isCliente ? "Colaborador" : "Cliente"}
           </h3>
           <div className="bg-card rounded-2xl border border-border p-4 space-y-3 motion-fade-in">
             <div className="flex items-center gap-3">

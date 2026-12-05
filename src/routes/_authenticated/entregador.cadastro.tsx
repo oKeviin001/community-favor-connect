@@ -469,7 +469,7 @@ function CadastroEntregador() {
                 <p className="label-kicker mb-2">Perguntas adicionais</p>
                 <div className="space-y-2.5">
                   <SimNao
-                    label="Já trabalhou com entregas?"
+                    label="Já prestou serviços ou fez entregas?"
                     value={q.ja_trabalhou_entregas}
                     onChange={(v) => setQ((p) => ({ ...p, ja_trabalhou_entregas: v }))}
                   />

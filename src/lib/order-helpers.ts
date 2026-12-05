@@ -9,7 +9,7 @@ export const CATEGORIAS_BASE = [
     id: "mercado",
     label: "Fazer compras",
     emoji: "🛒",
-    descricao: "Um entregador vai ao mercado ou loja e faz as compras para você.",
+    descricao: "Um colaborador vai ao mercado ou loja e faz as compras para você.",
     color: "brand-green",
     tint: "bg-secondary",
   },
@@ -116,7 +116,7 @@ export function getCategoria(id: string | null | undefined): Categoria {
 export const CATEGORIAS = CATEGORIAS_BASE;
 
 export const STATUS_LABEL: Record<string, string> = {
-  aguardando_entregador: "Aguardando entregador",
+  aguardando_entregador: "Aguardando colaborador",
   aceito: "Aceito",
   indo_loja: "Indo à loja",
   em_compra: "Comprando",
@@ -209,10 +209,10 @@ export const STATUS_TONE: Record<string, "neutral" | "info" | "success" | "warni
  * é apenas uma proposta inicial, negociável diretamente com o entregador.
  */
 export const PROPOSTA_AVISO =
-  "Esta é apenas uma proposta inicial. O entregador poderá aceitar ou negociar um novo valor.";
+  "Esta é apenas uma proposta inicial. O colaborador poderá aceitar ou negociar um novo valor.";
 
 export const NEGOCIACAO_AVISO =
-  "Cliente e entregador podem negociar livremente os detalhes da entrega.";
+  "Cliente e colaborador podem negociar livremente os detalhes do serviço.";
 
 type PropostaFonte = {
   valor_frete?: string | number | null;

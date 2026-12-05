@@ -87,7 +87,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "description", content: "Peça produtos, mercado, farmácia e favores locais para alguém do seu bairro. Pagamento seguro, comunidade próxima." },
       { name: "author", content: "Pede pro Kevin" },
       { property: "og:title", content: "Pede pro Kevin" },
-      { property: "og:description", content: "Entregas comunitárias com pagamento protegido." },
+      { property: "og:description", content: "Favores e serviços comunitários com pagamento protegido." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

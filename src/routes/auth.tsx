@@ -196,7 +196,7 @@ function AuthPage() {
             Pede pro Kevin
           </h1>
           <p className="text-muted-foreground mt-2 text-sm leading-relaxed">
-            Peça o que precisar. Um vizinho de confiança entrega para você.
+            Peça o que precisar. Um vizinho de confiança resolve para você.
           </p>
         </div>
 
@@ -269,7 +269,7 @@ function AuthPage() {
             <div className="grid grid-cols-2 gap-2 pt-1">
               {([
                 { id: "cliente", label: "Quero pedir" },
-                { id: "entregador", label: "Quero entregar" },
+                { id: "entregador", label: "Quero colaborar" },
               ] as const).map((o) => (
                 <button
                   key={o.id}

@@ -11,7 +11,7 @@ import heroImg from "@/assets/hero-community.png";
 export const Route = createFileRoute("/_authenticated/home")({
   head: () => ({ meta: [
     { title: "Início — Pede pro Kevin" },
-    { name: "description", content: "Faça pedidos e acompanhe entregas na sua vizinhança." },
+    { name: "description", content: "Faça pedidos e acompanhe serviços na sua vizinhança." },
   ]}),
   component: Home,
 });

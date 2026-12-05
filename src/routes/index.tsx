@@ -5,10 +5,10 @@ export const Route = createFileRoute("/")({
   ssr: false,
   head: () => ({
     meta: [
-      { title: "Pede pro Kevin — Entregas comunitárias" },
-      { name: "description", content: "Peça favores e entregas locais com vizinhos da sua região." },
-      { property: "og:title", content: "Pede pro Kevin — Entregas comunitárias" },
-      { property: "og:description", content: "Peça favores e entregas locais com vizinhos da sua região." },
+      { title: "Pede pro Kevin — Favores e serviços comunitários" },
+      { name: "description", content: "Peça favores, serviços e entregas com vizinhos da sua região." },
+      { property: "og:title", content: "Pede pro Kevin — Favores e serviços comunitários" },
+      { property: "og:description", content: "Peça favores, serviços e entregas com vizinhos da sua região." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

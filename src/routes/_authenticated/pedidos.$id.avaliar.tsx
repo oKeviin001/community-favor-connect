@@ -11,10 +11,10 @@ import { ChevronLeft, Star } from "lucide-react";
 export const Route = createFileRoute("/_authenticated/pedidos/$id/avaliar")({
   head: () => ({
     meta: [
-      { title: "Avaliar entrega — Pede pro Kevin" },
-      { name: "description", content: "Avalie o entregador do seu pedido." },
-      { property: "og:title", content: "Avaliar entrega — Pede pro Kevin" },
-      { property: "og:description", content: "Avalie o entregador do seu pedido." },
+      { title: "Avaliar serviço — Pede pro Kevin" },
+      { name: "description", content: "Avalie o colaborador do seu pedido." },
+      { property: "og:title", content: "Avaliar serviço — Pede pro Kevin" },
+      { property: "og:description", content: "Avalie o colaborador do seu pedido." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -71,7 +71,7 @@ function Avaliar() {
           .select("nome")
           .eq("id", o.entregador_id)
           .maybeSingle();
-        setEntregadorNome(p?.nome ?? "Entregador");
+        setEntregadorNome(p?.nome ?? "Colaborador");
       }
       setBusy(false);
     })();
@@ -118,7 +118,7 @@ function Avaliar() {
           <p className="text-sm text-muted-foreground">Pedido</p>
           <p className="font-semibold">{order.loja || order.descricao}</p>
           <p className="text-xs text-accent mt-1">{STATUS_LABEL[order.status]}</p>
-          <p className="text-sm mt-3">Entregador: <span className="font-medium">{entregadorNome}</span></p>
+          <p className="text-sm mt-3">Colaborador: <span className="font-medium">{entregadorNome}</span></p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-5">

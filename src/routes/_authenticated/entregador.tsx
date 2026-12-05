@@ -74,7 +74,7 @@ function EntregadorGate() {
               <p className="text-[13px] font-semibold">Enquanto estiver em análise</p>
               <p className="text-[12px] text-muted-foreground">• Você não visualiza pedidos disponíveis</p>
               <p className="text-[12px] text-muted-foreground">• Você não pode aceitar pedidos</p>
-              <p className="text-[12px] text-muted-foreground">• As ferramentas de entregador ficam bloqueadas</p>
+              <p className="text-[12px] text-muted-foreground">• As ferramentas de colaborador ficam bloqueadas</p>
             </div>
             <Link
               to="/entregador/cadastro"
@@ -90,7 +90,7 @@ function EntregadorGate() {
             </div>
             <h1 className="text-[26px] font-semibold mt-5 text-balance">Candidatura não aprovada</h1>
             <p className="text-sm text-muted-foreground mt-2 leading-relaxed max-w-sm">
-              Sua candidatura foi analisada e não foi aprovada neste momento. A área de entregas segue bloqueada.
+              Sua candidatura foi analisada e não foi aprovada neste momento. A área do colaborador segue bloqueada.
             </p>
             {nota && (
               <div className="surface p-4 mt-6 text-left w-full">
@@ -110,13 +110,13 @@ function EntregadorGate() {
             <div className="size-16 rounded-2xl bg-primary/10 text-primary flex items-center justify-center border border-primary/20">
               <Bike size={28} />
             </div>
-            <h1 className="text-[26px] font-semibold mt-5 text-balance">Área de entregas bloqueada</h1>
+            <h1 className="text-[26px] font-semibold mt-5 text-balance">Área do colaborador bloqueada</h1>
             <p className="text-sm text-muted-foreground mt-2 leading-relaxed max-w-sm">
-              Para realizar entregas é necessário passar por uma análise de cadastro.
+              Para atender pedidos é necessário passar por uma análise de cadastro.
             </p>
             {cadastroFechado ? (
               <p className="mt-7 rounded-2xl border border-warning/25 bg-warning/10 p-4 text-sm max-w-sm">
-                O cadastro de novos entregadores está temporariamente fechado. Volte em breve.
+                O cadastro de novos colaboradores está temporariamente fechado. Volte em breve.
               </p>
             ) : (
               <Link

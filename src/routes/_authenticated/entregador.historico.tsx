@@ -7,10 +7,10 @@ import { CATEGORIAS, STATUS_LABEL, formatBRL } from "@/lib/order-helpers";
 export const Route = createFileRoute("/_authenticated/entregador/historico")({
   head: () => ({
     meta: [
-      { title: "Histórico de entregas — Pede pro Kevin" },
-      { name: "description", content: "Todas as entregas que você já concluiu." },
-      { property: "og:title", content: "Histórico de entregas — Pede pro Kevin" },
-      { property: "og:description", content: "Todas as entregas que você já concluiu." },
+      { title: "Histórico de serviços — Pede pro Kevin" },
+      { name: "description", content: "Todos os serviços que você já concluiu." },
+      { property: "og:title", content: "Histórico de serviços — Pede pro Kevin" },
+      { property: "og:description", content: "Todos os serviços que você já concluiu." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -50,9 +50,9 @@ function Historico() {
   return (
     <CourierShell>
       <header className="px-6 pt-10 pb-4">
-        <p className="text-accent font-medium text-sm tracking-wide uppercase">Entregador</p>
-        <h1 className="text-2xl font-semibold">Histórico de entregas</h1>
-        <p className="text-sm text-muted-foreground mt-1">{rows.length} entrega(s) finalizada(s)</p>
+        <p className="text-accent font-medium text-sm tracking-wide uppercase">Colaborador</p>
+        <h1 className="text-2xl font-semibold">Histórico de serviços</h1>
+        <p className="text-sm text-muted-foreground mt-1">{rows.length} serviço(s) finalizado(s)</p>
       </header>
 
       <div className="px-6 space-y-3">
@@ -61,7 +61,7 @@ function Historico() {
         ))}
         {!loading && rows.length === 0 && (
           <div className="bg-card rounded-2xl border border-border p-8 text-center">
-            <p className="text-muted-foreground text-sm">Nenhuma entrega concluída ainda.</p>
+            <p className="text-muted-foreground text-sm">Nenhum serviço concluído ainda.</p>
           </div>
         )}
         {rows.map((o) => (

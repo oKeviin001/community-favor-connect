@@ -5,7 +5,7 @@ const TELAS = [
   {
     emoji: "👋",
     titulo: "Bem-vindo ao Pede pro Kevin",
-    texto: "Uma plataforma para conectar pessoas que precisam de ajuda com entregadores da região.",
+    texto: "Uma plataforma para conectar pessoas que precisam de ajuda com colaboradores da região.",
   },
   {
     emoji: "📝",
@@ -15,12 +15,12 @@ const TELAS = [
   {
     emoji: "💰",
     titulo: "Informe sua proposta",
-    texto: "Diga quanto pretende pagar pela entrega. O valor poderá ser negociado posteriormente.",
+    texto: "Diga quanto pretende pagar pelo serviço. O valor poderá ser negociado posteriormente.",
   },
   {
     emoji: "💬",
     titulo: "Converse diretamente",
-    texto: "Após um entregador aceitar seu pedido, vocês poderão combinar todos os detalhes.",
+    texto: "Após você escolher um colaborador para seu pedido, vocês poderão combinar todos os detalhes.",
   },
   {
     emoji: "⭐",
