@@ -78,7 +78,7 @@ function Perfil() {
       const { data: u } = await supabase.auth.getUser();
       if (!u.user) return;
       const uid = u.user.id;
-      const [{ data }, { data: app }, pedidos, serviços, avaliacoes, msgs] = await Promise.all([
+      const [{ data }, { data: app }, pedidos, entregas, avaliacoes, msgs] = await Promise.all([
         supabase.from("profiles").select("*").eq("id", uid).maybeSingle(),
         supabase
           .from("courier_applications")
