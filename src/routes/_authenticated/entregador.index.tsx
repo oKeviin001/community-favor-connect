@@ -74,7 +74,7 @@ function Grupos() {
           const n = contagem[g.slug] ?? 0;
           const corpo = (
             <div
-              className={`surface flex items-center gap-4 p-4 motion-interactive ${membro ? "" : "opacity-70"}`}
+              className={`surface flex items-center gap-4 p-4 motion-interactive ${membro ? "" : "grayscale opacity-60"}`}
             >
               <div
                 className={`size-12 rounded-2xl bg-secondary flex items-center justify-center text-2xl shrink-0 ${membro ? "" : "grayscale"}`}
@@ -99,7 +99,7 @@ function Grupos() {
                   <Clock size={12} /> Em análise
                 </span>
               ) : (
-                <span className="shrink-0 text-[12px] font-semibold text-primary">Se inscrever</span>
+                <span className="shrink-0 rounded-full border border-border px-3 py-1.5 text-[12px] font-semibold text-foreground">Candidatar-se</span>
               )}
             </div>
           );

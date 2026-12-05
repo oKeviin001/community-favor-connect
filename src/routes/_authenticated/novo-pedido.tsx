@@ -15,6 +15,9 @@ const searchSchema = z.object({
   categoria: z.string().max(60).regex(/^[a-z0-9-]+$/).optional(),
 });
 
+/** Grupos que envolvem buscar algo em um lugar e levar a outro. Os demais são serviços no local. */
+const GRUPOS_COM_TRAJETO = ["mercado", "retirada", "documentos", "farmacia", "padaria", "lojas", "mudancas"];
+
 export const Route = createFileRoute("/_authenticated/novo-pedido")({
   validateSearch: searchSchema,
   head: () => ({
@@ -61,6 +64,7 @@ function NovoPedido() {
 
   const valorNum = Number(valor.replace(",", ".")) || 0;
   const catSel = grupos.find((g) => g.slug === categoria);
+  const comTrajeto = categoria ? GRUPOS_COM_TRAJETO.includes(categoria) : true;
 
   const podeEnviar = !pedidosPausados && (god || Boolean(categoria && descricao.trim() && destino.trim() && valorNum > 0));
 
@@ -78,8 +82,8 @@ function NovoPedido() {
           categoria: categoriaLegada(categoria ?? "livre") as never,
           categoria_servico: categoria ?? "livre",
           descricao: descricao.trim() || (god ? "(teste dev)" : ""),
-          loja: origem.trim() || null,
-          endereco_loja: origem.trim() || null,
+          loja: comTrajeto ? origem.trim() || null : null,
+          endereco_loja: comTrajeto ? origem.trim() || null : null,
           endereco_entrega: destino.trim() || (god ? "Endereço de teste" : ""),
           bairro: bairro.trim() || null,
           referencia: referencia.trim() || null,
@@ -177,7 +181,7 @@ function NovoPedido() {
         <section className="fade-rise">
           <SectionTitle index={3}>Localização</SectionTitle>
           <div className="surface p-4 space-y-4 motion-fade-in">
-            <Field label="Origem (onde buscar)" hint="Loja, mercado, farmácia ou endereço de retirada.">
+            {comTrajeto && (<Field label="Origem (onde buscar)" hint="Loja, mercado, farmácia ou endereço de retirada.">
               <div className="relative">
                 <ShoppingBag size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" />
                 <input
@@ -189,14 +193,15 @@ function NovoPedido() {
                 />
               </div>
             </Field>
-            <Field label="Destino (endereço de entrega)" required>
+            )}
+            <Field label={comTrajeto ? "Destino (endereço de entrega)" : "Onde o serviço será realizado?"} required>
               <div className="relative">
                 <Navigation size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" />
                 <input
                   value={destino}
                   onChange={(e) => setDestino(e.target.value)}
                   maxLength={200}
-                  placeholder="Rua, número e complemento"
+                  placeholder={comTrajeto ? "Rua, número e complemento" : "Endereço onde o colaborador vai atender"}
                   className="field-input pl-11"
                 />
               </div>
@@ -274,8 +279,8 @@ function NovoPedido() {
           <SectionTitle index={5}>Resumo</SectionTitle>
           <div className="surface p-4 space-y-3 motion-fade-in">
             <ResumoLinha label="Tipo de serviço" value={catSel?.nome ?? "Não selecionado"} />
-            <ResumoLinha label="Origem" value={origem || "Não informada"} />
-            <ResumoLinha label="Destino" value={destino || "Não informado"} />
+            {comTrajeto && <ResumoLinha label="Origem" value={origem || "Não informada"} />}
+            <ResumoLinha label={comTrajeto ? "Destino" : "Local do serviço"} value={destino || "Não informado"} />
             <ResumoLinha label="Região" value={bairro || "Não informada"} />
             <ResumoLinha label="Sua proposta" value={valorNum > 0 ? formatBRL(valorNum) : "A combinar"} />
             <ResumoLinha label="Observações" value={obs || "Nenhuma"} />
