@@ -155,13 +155,6 @@ export async function assertAdmin(context: AuthContext) {
     throw new Error("Autenticação inválida");
   }
 
-  const email = (userData.user.email ?? "").trim().toLowerCase();
-  const { MASTER_ADMIN_EMAIL } = await import("./dev-constants");
-
-  // The canonical master identity is fixed in source code and checked
-  // against the verified Auth user, not a profile field or client state.
-  if (email === MASTER_ADMIN_EMAIL.toLowerCase()) return;
-
   const { data, error } = await context.supabase
     .from("user_roles")
     .select("role")
