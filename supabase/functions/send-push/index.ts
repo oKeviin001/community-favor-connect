@@ -68,11 +68,11 @@ Deno.serve(async (req) => {
         await webpush.sendNotification(
           device.subscription,
           JSON.stringify({
-            title: notification.title,
-            body: notification.body,
+            title: String(notification.title).slice(0, 80),
+            body: String(notification.body).slice(0, 240),
             icon: "/favicon.ico",
             badge: "/favicon.ico",
-            data: { url: notification.url || "/perfil" },
+            data: { url: typeof notification.url === "string" && /^\/(?!\/)[\w\-./?=&#%]*$/.test(notification.url) ? notification.url : "/perfil" },
             tag: notification.tag || "pede-pro-kevin",
           }),
         );

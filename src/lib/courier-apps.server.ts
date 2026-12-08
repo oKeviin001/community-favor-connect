@@ -88,7 +88,7 @@ export async function getApplicationFor(context: AuthContext, id: string) {
   );
   const documentos: Record<string, string> = {};
   for (const path of docPaths) {
-    const { data: signed } = await supabaseAdmin.storage.from("documentos").createSignedUrl(path, 60 * 30);
+    const { data: signed } = await supabaseAdmin.storage.from("documentos").createSignedUrl(path, 60);
     if (signed?.signedUrl) documentos[path] = signed.signedUrl;
   }
 

@@ -85,6 +85,13 @@
       "when": 1796744542097,
       "tag": "0011_payments_block_client_writes",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1796749272822,
+      "tag": "0012_harden_provider_check_and_suspended_orders",
+      "breakpoints": true
     }
   ]
 }

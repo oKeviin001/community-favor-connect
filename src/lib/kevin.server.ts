@@ -55,6 +55,9 @@ export function assertAllowedKevinOrigin(url: string): string {
 export async function setBaseUrl(baseUrl: string) {
   const identity = await getIdentity();
   if (identity.base_url === baseUrl) return identity;
+  // Only persist addresses that belong to this app's own allowlisted origins.
+  try { baseUrl = assertAllowedKevinOrigin(baseUrl); } catch { return identity; }
+  if (identity.base_url === baseUrl) return identity;
   await supabaseAdmin.from("kevin_app_identity").update({ base_url: baseUrl }).eq("id", identity.id);
   return { ...identity, base_url: baseUrl };
 }
@@ -313,12 +316,17 @@ export async function receberHandshake(codigo: string, manifestoRemoto: Manifest
     throw new Error("Código inválido, já utilizado ou expirado.");
   }
 
+  if (manifestoRemoto.base_url) assertAllowedKevinOrigin(manifestoRemoto.base_url);
+  const { data: existente } = await supabaseAdmin
+    .from("kevin_connections").select("id").eq("remote_uuid", manifestoRemoto.identificador).maybeSingle();
+  if (existente) throw new Error("Este aplicativo já está conectado. Remova a conexão existente antes de parear novamente.");
+
   const token = novoToken();
   const permissoes = (code.permissoes as string[]) ?? [];
 
   const { data: conexao, error } = await supabaseAdmin
     .from("kevin_connections")
-    .upsert(
+    .insert(
       {
         remote_uuid: manifestoRemoto.identificador,
         remote_nome: manifestoRemoto.nome ?? "Aplicativo Kevin",
@@ -334,7 +342,7 @@ export async function receberHandshake(codigo: string, manifestoRemoto: Manifest
         ultimo_erro: null,
         conectado_em: new Date().toISOString(),
       },
-      { onConflict: "remote_uuid" },
+      
     )
     .select("*")
     .single();

@@ -39,7 +39,7 @@ export function Comprovantes({
       rows.map(async (r) => {
         const { data: signed } = await supabase.storage
           .from("comprovantes")
-          .createSignedUrl(r.path, 3600);
+          .createSignedUrl(r.path, 60);
         if (signed?.signedUrl) next[r.id] = signed.signedUrl;
       }),
     );

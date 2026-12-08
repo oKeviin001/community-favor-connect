@@ -40,7 +40,7 @@ export function PrintWhatsapp({
     const next: Record<string, string> = {};
     await Promise.all(
       rows.map(async (item) => {
-        const { data: signed } = await supabase.storage.from("comprovantes").createSignedUrl(item.path, 3600);
+        const { data: signed } = await supabase.storage.from("comprovantes").createSignedUrl(item.path, 60);
         if (signed?.signedUrl) next[item.id] = signed.signedUrl;
       }),
     );
