@@ -78,6 +78,13 @@
       "when": 1796314029830,
       "tag": "0010_service_categories_read_active_users",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1796744542097,
+      "tag": "0011_payments_block_client_writes",
+      "breakpoints": true
     }
   ]
 }
