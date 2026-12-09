@@ -1,3 +1,4 @@
+import { ALL_STATUSES } from "@/lib/order-helpers";
 /** SERVER-ONLY runtime for Kevin v2. Requires the v2 draft schema to be applied first. */
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import type { Json } from "@/integrations/supabase/types";
@@ -833,6 +834,47 @@ export async function pollCentralKevinV2Commands() {
         if (error) throw error;
         status = "succeeded";
         result = isRecord(data) ? data : { orderId, status: "cancelado", reason };
+      } else if (raw.command_type === "orders.create_test") {
+        const payload = isRecord(raw.payload) ? raw.payload : {};
+        const { data: cliente, error: clienteError } = await v2Db.from("profiles")
+          .select("id").eq("teste", true).limit(1).maybeSingle();
+        if (clienteError) throw clienteError;
+        if (!cliente) throw new Error("Nenhum perfil de teste disponível; crie um usuário de teste no Modo Deus.");
+        const descricao = typeof payload.description === "string" && payload.description.trim()
+          ? `[TESTE] ${payload.description.trim().slice(0, 500)}` : "[TESTE] Pedido simulado pela Central Kevin";
+        const { data: created, error: createError } = await v2Db.from("orders").insert({
+          cliente_id: cliente.id,
+          categoria: "livre" as never,
+          descricao,
+          endereco_entrega: "Rua de teste, 100",
+          bairro: "Centro",
+          valor_produto: 0, valor_frete: 15, taxa_servico: 0,
+          valor_estimado_min: 15, valor_estimado_max: 15,
+          status: "aguardando_entregador" as never,
+          teste: true,
+        } as never).select("id,status,criado_em").single();
+        if (createError) throw createError;
+        const row = created as unknown as { id: string; status: string; criado_em?: string };
+        status = "succeeded";
+        result = { orderId: row.id, status: row.status, test: true, createdAt: row.criado_em ?? null };
+      } else if (raw.command_type === "orders.status_update") {
+        if (!isRecord(raw.payload) || typeof raw.payload.target_id !== "string" ||
+            typeof raw.payload.status !== "string" ||
+            !(ALL_STATUSES as readonly string[]).includes(raw.payload.status) ||
+            Object.keys(raw.payload).some((key) => !["target_id", "status"].includes(key))) {
+          throw new Error(`Payload de orders.status_update inválido; status aceitos: ${ALL_STATUSES.join(", ")}.`);
+        }
+        const { data: current, error: currentError } = await v2Db.from("orders")
+          .select("id,status").eq("id", raw.payload.target_id).maybeSingle();
+        if (currentError) throw currentError;
+        if (!current) throw new Error("Pedido não encontrado.");
+        const updatedAt = new Date().toISOString();
+        const { error: updateError } = await v2Db.from("orders")
+          .update({ status: raw.payload.status as never, atualizado_em: updatedAt })
+          .eq("id", current.id);
+        if (updateError) throw updateError;
+        status = "succeeded";
+        result = { orderId: current.id, previousStatus: current.status, newStatus: raw.payload.status, updatedAt };
       } else if (raw.command_type === "courier.notify") {
         if (!isRecord(raw.payload) || typeof raw.payload.target_id !== "string" ||
             typeof raw.payload.message !== "string" || !raw.payload.message.trim() ||

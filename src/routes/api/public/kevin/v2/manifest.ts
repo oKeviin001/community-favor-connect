@@ -11,7 +11,7 @@ export const Route = createFileRoute("/api/public/kevin/v2/manifest")({
         return Response.json({
           protocol: KEVIN_PROTOCOL, identity,
           capabilities: { receiveEvents: true, sendEvents: true, signedRequests: true, acknowledgements: true, transferFiles: true, pullChanges: false, adminCommands: true },
-          supportedCommands: ["system.ping", "orders.patch", "orders.cancel", "courier.notify"],
+          supportedCommands: ["system.ping", "orders.patch", "orders.cancel", "orders.create_test", "orders.status_update", "courier.notify"],
           scopes: KEVIN_CATEGORIES,
         }, { headers: { ...cors, "cache-control": "no-store" } });
       } catch {
